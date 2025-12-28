@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../static/styles.css">
+        <title>NYC Event Finder</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Jersey+10&family=Jersey+15&family=Josefin+Slab:ital,wght@0,100..700;1,100..700&family=Kristi&family=Lexend:wght@100..900&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <div id = "header">
+            <h1>Fleur</h1>
+            <h2>Exploring in style</h2>
+            <a href="{{ url_for('logout') }}" class="button" id="logout">
+                Log In
+            </a>
+                <div id="searchBar">
+                    <input class="input"
+                        type="text" 
+                        id="searchInput"
+                        placeholder="Search for jazz, comedy, art..."
+                    >
+                </div>
+
+            </div>
+        </div>
+        <div id="nav">
+            <a href="/home">Home</a>
+            <a href="/year-round"> Year Round Events</a>
+            <a href="/seasonal">Seasonal Events</a>
+            <a href="/weekly">This Week</a>
+            <a href="/about">About</a>
+        </div>
+        <div id="blurb"> Fleur consolidates events around the city from multiple sources to get you inspired with what to do around the city. Just one stop to plan your entire trip.
+            With so many sources and so much information, it can be hard to remember and efficiently plan something, whether it is a small excursion exploring your neighbourhood or if you are visiting New York for the first time. 
+        </div>
+       
+    
+    </body>
+</html>

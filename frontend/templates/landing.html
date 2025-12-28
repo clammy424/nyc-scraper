@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="../static/styles.css">
+        <title>NYC Event Finder</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Jersey+10&family=Jersey+15&family=Josefin+Slab:ital,wght@0,100..700;1,100..700&family=Kristi&family=Lexend:wght@100..900&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    </head>
+    
+    <body id="homeScreen">
+        <div id = "header">
+            <h1>Fleur</h1>
+            <h2>Explore in style</h2>
+            <div id="icons">
+                <!-- <label for="search-input" class="search-icon">
+                    <i class="material-icons">search</i>
+                </label> -->
+                <!-- <input type="text" id="search-input" class="search-bar" placeholder="Search..."> -->
+                <!-- <button id="search"><i class="material-icons">search</i></button> -->
+                <a href="{{ url_for('login') }}" id="login"><i class="material-icons">person</i></a>
+                <a href="{{ url_for('saved') }}" id="saved"><i class="material-icons">bookmark</i></a>
+                <a href="{{ url_for('saved') }}" id="itinerary"><i class="material-icons">map</i></a>
+            <!-- <div id="search-bar">
+                <input class="input"
+                    type="text" 
+                    id="searchInput"
+                    placeholder="Search for jazz, comedy, art..."
+                >
+            </div> -->
+            </div>
+            
+        </div>
+        <div id="nav">
+            <a href="/home">Home</a>
+            <a href="/year-round"> Year Round Events</a>
+            <a href="/seasonal">Seasonal Events</a>
+            <a href="/weekly">This Week</a>
+            <a href="/about">About</a>
+        </div>
+
+        <section id="events">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Upcoming Events</h3>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-600" id="eventCount">Loading...</span>
+                    <button 
+                        onclick="loadEvents()"
+                        class="text-blue-600 hover:text-blue-800 flex items-center"
+                    >
+                        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading" class="text-center py-12">
+                <div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mx-auto"></div>
+                <p class="mt-4 text-gray-600">Loading events from across NYC...</p>
+            </div>
+
+            <!-- Events Container -->
+            <div id="eventsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Events will be loaded here by JavaScript -->
+            </div>
+
+            <!-- No Events State -->
+            <div id="noEvents" class="hidden text-center py-12">
+                <p class="text-gray-500">No events found. Try adjusting your search.</p>
+            </div>
+        </section>
+        
+    </body>
+    
+    <!-- <body class="bg-gray-50 min-h-screen">
+        Navigation
+        <nav class="bg-white shadow-md">
+            <div class="container mx-auto px-4 py-3">
+                <div class="flex justify-between items-center">
+                    <h1 class="text-2xl font-bold text-blue-600">🗽 NYC Events Explorer</h1>
+                    <div class="space-x-4">
+                        <a href="#events" class="text-gray-700 hover:text-blue-600">Events</a>
+                        <a href="#about" class="text-gray-700 hover:text-blue-600">About</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    
+        Main Content
+        <main class="container mx-auto px-4 py-8">
+            Hero Section
+            <section class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">
+                    Discover What's Happening in NYC
+                </h2>
+                <p class="text-gray-600 text-lg mb-8">
+                    Real-time events scraped from across the city. Updated daily.
+                </p>
+                
+                Search Bar
+                <div class="max-w-2xl mx-auto">
+                    <div class="flex gap-2">
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            placeholder="Search for jazz, comedy, art..."
+                            class="flex-grow px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        >
+                        <button 
+                            onclick="searchEvents()"
+                            class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition"
+                        >
+                            Search
+                        </button>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2">
+                        Try: "music", "free", "weekend", or "food"
+                    </p>
+                </div>
+            </section>
+        </main>
+    </body> -->
+</html>

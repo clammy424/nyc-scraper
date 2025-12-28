@@ -1,0 +1,8 @@
+source venv/bin/activate
+
+uvicorn main:app --reload
+- uvicorn is venv name
+- use app in main
+- reload whenever code changes
+
+deactivate to leave
